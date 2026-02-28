@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Snake (WebUI)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>Offline Snake</h1>
+        <p class="sub">Runs fully offline · Python + Flask + Canvas</p>
+      </div>
+      <div class="stats">
+        <div class="pill">Score: <span id="score">0</span></div>
+        <div class="pill">High: <span id="highScore">0</span></div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label>
+          Speed
+          <select id="speed">
+            <option value="6">Easy</option>
+            <option value="10" selected>Normal</option>
+            <option value="14">Hard</option>
+          </select>
+        </label>
+
+        <label>
+          Grid
+          <select id="grid">
+            <option value="16">16×16</option>
+            <option value="20" selected>20×20</option>
+            <option value="24">24×24</option>
+          </select>
+        </label>
+
+        <button id="btnRestart" class="btn">Restart (R)</button>
+        <button id="btnPause" class="btn">Pause (Space)</button>
+
+        <div class="hint">Move: Arrow keys / WASD</div>
+      </div>
+
+      <div class="gameWrap">
+        <canvas id="game" width="600" height="600" aria-label="Snake game canvas"></canvas>
+        <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+          <div class="overlayCard">
+            <h2 id="overlayTitle">Game Over</h2>
+            <p id="overlayBody">Press R to restart.</p>
+            <div class="overlayButtons">
+              <button id="btnOverlayRestart" class="btn primary">Restart</button>
+              <button id="btnOverlayClose" class="btn">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>Tips: Don’t reverse direction. Eat the red food. Walls are deadly.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>
